@@ -1,0 +1,5 @@
+# Only ask.php is public; keep the SDK, config and composer files private.
+<FilesMatch "^(composer\.(json|lock)|config\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /vendor/

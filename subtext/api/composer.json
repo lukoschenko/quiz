@@ -1,0 +1,9 @@
+{
+  "name": "subtext/api",
+  "description": "Ask-about-your-messages endpoint for Subtext",
+  "require": {
+    "php": ">=8.1",
+    "anthropic-ai/sdk": "^1.20",
+    "guzzlehttp/guzzle": "^7"
+  }
+}
