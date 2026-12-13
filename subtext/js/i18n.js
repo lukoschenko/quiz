@@ -264,7 +264,8 @@ const en = {
 const DICTS = { ru, en };
 
 export function detectLang() {
-  const saved = localStorage.getItem('subtext.lang');
+  let saved = null;
+  try { saved = localStorage.getItem('subtext.lang'); } catch { /* storage unavailable */ }
   if (saved && DICTS[saved]) return saved;
   return (navigator.language || 'en').toLowerCase().startsWith('ru') ? 'ru' : 'en';
 }

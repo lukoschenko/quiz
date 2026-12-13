@@ -54,7 +54,7 @@ function welcome(error) {
       <p><b>Telegram:</b> ${esc(t('howTg'))}</p>
       <p>${esc(t('howShare'))}</p>
     </div>`, 'welcome');
-  $('[data-act=lang]', el).onclick = () => { S.lang = S.lang === 'ru' ? 'en' : 'ru'; localStorage.setItem('subtext.lang', S.lang); t = makeT(S.lang); welcome(); };
+  $('[data-act=lang]', el).onclick = () => { S.lang = S.lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('subtext.lang', S.lang); } catch { /* ignore */ } t = makeT(S.lang); welcome(); };
   $('[data-act=upload]', el).onclick = () => $('#file', el).click();
   $('#file', el).onchange = (e) => e.target.files[0] && openFile(e.target.files[0]);
   $('[data-act=demo]', el).onclick = () => {
